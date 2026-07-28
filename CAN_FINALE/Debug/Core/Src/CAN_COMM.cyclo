@@ -1,0 +1,4 @@
+../Core/Src/CAN_COMM.c:22:6:CAN_UART	1
+../Core/Src/CAN_COMM.c:43:6:CAN_TRANSMITT	1
+../Core/Src/CAN_COMM.c:79:6:CAN_Headers	1
+../Core/Src/CAN_COMM.c:144:6:CAN_Init	1
