@@ -1,21 +1,140 @@
-15:33:56 **** Incremental Build of configuration Debug for project ECU_2 ****
+18:53:15 **** Incremental Build of configuration Debug for project ECU_2 ****
 make -j8 all 
-arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/freertos_tasks.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/Config -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/OS -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/SEGGER -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/freertos_tasks.d" -MT"Core/Src/freertos_tasks.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/freertos_tasks.o"
 arm-none-eabi-gcc -o "ECU_2.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/desd/Desktop/temprory/ECU_2/STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ECU_2.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 Finished building target: ECU_2.elf
  
 arm-none-eabi-size  ECU_2.elf 
 arm-none-eabi-objdump -h -S ECU_2.elf  > "ECU_2.list"
    text	   data	    bss	    dec	    hex	filename
-  20932	     96	   2248	  23276	   5aec	ECU_2.elf
+  47940	    100	  81204	 129244	  1f8dc	ECU_2.elf
 Finished building: default.size.stdout
  
 Finished building: ECU_2.list
  
-15:33:58 **** Incremental Build of configuration Debug for project ECU_2 ****
+18:53:21 **** Incremental Build of configuration Debug for project ECU_2 ****
 make -j8 all 
 arm-none-eabi-size  ECU_2.elf 
    text	   data	    bss	    dec	    hex	filename
-  20932	     96	   2248	  23276	   5aec	ECU_2.elf
+  47940	    100	  81204	 129244	  1f8dc	ECU_2.elf
 Finished building: default.size.stdout
+ 
+18:57:07 **** Incremental Build of configuration Debug for project ECU_2 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/CAN_COMM.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/Config -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/OS -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/SEGGER -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/CAN_COMM.d" -MT"Core/Src/CAN_COMM.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/CAN_COMM.o"
+arm-none-eabi-gcc -o "ECU_2.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/desd/Desktop/temprory/ECU_2/STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ECU_2.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ECU_2.elf
+ 
+arm-none-eabi-size  ECU_2.elf 
+arm-none-eabi-objdump -h -S ECU_2.elf  > "ECU_2.list"
+   text	   data	    bss	    dec	    hex	filename
+  47984	    100	  81204	 129288	  1f908	ECU_2.elf
+Finished building: default.size.stdout
+ 
+Finished building: ECU_2.list
+ 
+19:01:27 **** Incremental Build of configuration Debug for project ECU_2 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/freertos_tasks.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/Config -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/OS -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/SEGGER -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/freertos_tasks.d" -MT"Core/Src/freertos_tasks.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/freertos_tasks.o"
+arm-none-eabi-gcc -o "ECU_2.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/desd/Desktop/temprory/ECU_2/STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ECU_2.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ECU_2.elf
+ 
+arm-none-eabi-size  ECU_2.elf 
+arm-none-eabi-objdump -h -S ECU_2.elf  > "ECU_2.list"
+   text	   data	    bss	    dec	    hex	filename
+  47756	    100	  81204	 129060	  1f824	ECU_2.elf
+Finished building: default.size.stdout
+ 
+Finished building: ECU_2.list
+ 
+19:03:47 **** Build of configuration Debug for project ECU_1 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/CAN_COMM.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/Config -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/OS -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/SEGGER -I/home/desd/RTOS/middleware/ThirdParty/SEGGER/SEGGER/Syscalls -I/home/desd/RTOS/middleware/ThirdParty/SEGGER/SEGGER -I/home/desd/RTOS/middleware/ThirdParty/SEGGER/Config -I/home/desd/RTOS/middleware/ThirdParty/SEGGER/OS -I/home/desd/RTOS/middleware/ThirdParty/FreeRTOS/include -I/home/desd/RTOS/middleware/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F -I../Drivers/VL53L0X/core/inc -I../Drivers/VL53L0X/platform/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/CAN_COMM.d" -MT"Core/Src/CAN_COMM.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/CAN_COMM.o"
+arm-none-eabi-gcc -o "ECU_1.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/desd/Desktop/temprory/ECU_1/STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ECU_1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ECU_1.elf
+ 
+arm-none-eabi-size  ECU_1.elf 
+arm-none-eabi-objdump -h -S ECU_1.elf  > "ECU_1.list"
+   text	   data	    bss	    dec	    hex	filename
+  67540	    800	  81648	 149988	  249e4	ECU_1.elf
+Finished building: default.size.stdout
+ 
+Finished building: ECU_1.list
+ 
+19:04:11 **** Incremental Build of configuration Debug for project ECU_2 ****
+make -j8 all 
+arm-none-eabi-size  ECU_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  47756	    100	  81204	 129060	  1f824	ECU_2.elf
+Finished building: default.size.stdout
+ 
+19:08:06 **** Incremental Build of configuration Debug for project ECU_2 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/CAN_COMM.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/Config -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/OS -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/SEGGER -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/CAN_COMM.d" -MT"Core/Src/CAN_COMM.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/CAN_COMM.o"
+arm-none-eabi-gcc -o "ECU_2.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/desd/Desktop/temprory/ECU_2/STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ECU_2.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ECU_2.elf
+ 
+arm-none-eabi-size  ECU_2.elf 
+arm-none-eabi-objdump -h -S ECU_2.elf  > "ECU_2.list"
+   text	   data	    bss	    dec	    hex	filename
+  47812	    100	  81204	 129116	  1f85c	ECU_2.elf
+Finished building: default.size.stdout
+ 
+Finished building: ECU_2.list
+ 
+19:08:37 **** Incremental Build of configuration Debug for project ECU_2 ****
+make -j8 all 
+arm-none-eabi-size  ECU_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  47812	    100	  81204	 129116	  1f85c	ECU_2.elf
+Finished building: default.size.stdout
+ 
+19:09:10 **** Incremental Build of configuration Debug for project ECU_2 ****
+make -j8 all 
+arm-none-eabi-size  ECU_2.elf 
+   text	   data	    bss	    dec	    hex	filename
+  47812	    100	  81204	 129116	  1f85c	ECU_2.elf
+Finished building: default.size.stdout
+ 
+19:11:02 **** Incremental Build of configuration Debug for project ECU_2 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/CAN_COMM.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/Config -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/OS -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/SEGGER -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/CAN_COMM.d" -MT"Core/Src/CAN_COMM.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/CAN_COMM.o"
+arm-none-eabi-gcc -o "ECU_2.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/desd/Desktop/temprory/ECU_2/STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ECU_2.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ECU_2.elf
+ 
+arm-none-eabi-size  ECU_2.elf 
+arm-none-eabi-objdump -h -S ECU_2.elf  > "ECU_2.list"
+   text	   data	    bss	    dec	    hex	filename
+  47824	    100	  81204	 129128	  1f868	ECU_2.elf
+Finished building: default.size.stdout
+ 
+Finished building: ECU_2.list
+ 
+19:13:20 **** Incremental Build of configuration Debug for project ECU_2 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/CAN_COMM.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/Config -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/OS -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/SEGGER -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/CAN_COMM.d" -MT"Core/Src/CAN_COMM.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/CAN_COMM.o"
+arm-none-eabi-gcc -o "ECU_2.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/desd/Desktop/temprory/ECU_2/STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ECU_2.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ECU_2.elf
+ 
+arm-none-eabi-size  ECU_2.elf 
+arm-none-eabi-objdump -h -S ECU_2.elf  > "ECU_2.list"
+   text	   data	    bss	    dec	    hex	filename
+  47504	    100	  81204	 128808	  1f728	ECU_2.elf
+Finished building: default.size.stdout
+ 
+Finished building: ECU_2.list
+ 
+19:15:14 **** Incremental Build of configuration Debug for project ECU_2 ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/include -I/home/desd/Desktop/Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/Config -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/OS -I/home/desd/Desktop/Middle/ThirdParty/SEGGER/SEGGER -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "ECU_2.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/desd/Desktop/temprory/ECU_2/STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ECU_2.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ECU_2.elf
+ 
+arm-none-eabi-size  ECU_2.elf 
+arm-none-eabi-objdump -h -S ECU_2.elf  > "ECU_2.list"
+   text	   data	    bss	    dec	    hex	filename
+  46404	    100	  81196	 127700	  1f2d4	ECU_2.elf
+Finished building: default.size.stdout
+ 
+Finished building: ECU_2.list
  

@@ -30,24 +30,45 @@ HAL_UART_Transmit(&huart5,
 
 void CAN_TRANSMITT(void)
 {
+	lidarRead();
 
-  lidarRead();
-  TxData[0] = (uint8_t)(sensor_data >> 8);   // High byte
-  TxData[1] = (uint8_t)(sensor_data & 0xFF); // Low byte
+	TxData[0] = (uint8_t)(sensor_data >> 8);
+	TxData[1] = (uint8_t)(sensor_data);
+
+	char msg[60];
+
+	sprintf(msg,
+	        "TX=%u (%02X %02X)\r\n",
+	        sensor_data,
+	        TxData[0],
+	        TxData[1]);
+
+	HAL_UART_Transmit(&huart5,
+	                  (uint8_t *)msg,
+	                  strlen(msg),
+	                  HAL_MAX_DELAY);
+
+	HAL_CAN_AddTxMessage(&hcan1,
+	                     &TxHeader,
+	                     TxData,
+	                     &TxMailbox);
+//  lidarRead();
+//  TxData[0] = (uint8_t)(sensor_data >> 8);   // High byte
+//  TxData[1] = (uint8_t)(sensor_data & 0xFF); // Low byte
+//
+//
+//
+//  HAL_CAN_AddTxMessage(&hcan1,
+//                       &TxHeader,
+//                       TxData,
+//                       &TxMailbox);
+//
+//  HAL_UART_Transmit(&huart5,
+//                    (uint8_t *)"CAN Message Sent\r\n",
+//                    18,
+//                    HAL_MAX_DELAY);
 
 
-
-  HAL_CAN_AddTxMessage(&hcan1,
-                       &TxHeader,
-                       TxData,
-                       &TxMailbox);
-
-  HAL_UART_Transmit(&huart5,
-                    (uint8_t *)"CAN Message Sent\r\n",
-                    18,
-                    HAL_MAX_DELAY);
-
-  HAL_Delay(500);
 
 
 

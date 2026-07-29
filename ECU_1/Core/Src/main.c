@@ -21,11 +21,18 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+
 #include <stdio.h>
 #include <string.h>
 #include"CAN_COMM.h"
 #include"SENSOR_TOF.h"
-
+#include "FreeRTOS.h"
+#include "task.h"
+#include "timers.h"
+#include "queue.h"
+#include "semphr.h"
+#include "event_groups.h"
+#include "SEGGER_SYSVIEW.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -69,7 +76,7 @@ static void MX_TIM1_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+void SensorTask(void *pvParameters);
 /* USER CODE END 0 */
 
 /**
@@ -112,15 +119,28 @@ int main(void)
   CAN_Headers();
   CAN_UART();
 
+  xTaskCreate(
+              SensorTask,        // Task Function
+              "Sensor",          // Task Name
+              256,               // Stack Size
+              NULL,              // Parameters
+              3,                 // Priority
+              NULL);             // Task Handle
+
+      /* Start Scheduler */
+      vTaskStartScheduler();
 
 
-  while (1)
-  {
-	  CAN_TRANSMITT();
-  }
-  /* USER CODE END 2 */
 }
+void SensorTask(void *pvParameters)
+{
+    while(1)
+    {
+        CAN_TRANSMITT();
 
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+}
 /**
   * @brief System Clock Configuration
   * @retval None
@@ -382,6 +402,28 @@ static void MX_GPIO_Init(void)
 /* USER CODE BEGIN 4 */
 
 /* USER CODE END 4 */
+
+/**
+  * @brief  Period elapsed callback in non blocking mode
+  * @note   This function is called  when TIM3 interrupt took place, inside
+  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+  * a global variable "uwTick" used as application time base.
+  * @param  htim : TIM handle
+  * @retval None
+  */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  /* USER CODE BEGIN Callback 0 */
+
+  /* USER CODE END Callback 0 */
+  if (htim->Instance == TIM3)
+  {
+    HAL_IncTick();
+  }
+  /* USER CODE BEGIN Callback 1 */
+
+  /* USER CODE END Callback 1 */
+}
 
 /**
   * @brief  This function is executed in case of error occurrence.

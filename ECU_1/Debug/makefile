@@ -9,6 +9,13 @@ RM := rm -rf
 
 # All of the sources participating in the build are defined here
 -include sources.mk
+-include Middle/ThirdParty/SEGGER/SEGGER/Syscalls/subdir.mk
+-include Middle/ThirdParty/SEGGER/SEGGER/subdir.mk
+-include Middle/ThirdParty/SEGGER/OS/subdir.mk
+-include Middle/ThirdParty/SEGGER/Config/subdir.mk
+-include Middle/ThirdParty/FreeRTOS/portable/MemMang/subdir.mk
+-include Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/subdir.mk
+-include Middle/ThirdParty/FreeRTOS/subdir.mk
 -include Drivers/VL53L0X/platform/src/subdir.mk
 -include Drivers/VL53L0X/core/src/subdir.mk
 -include Drivers/STM32F4xx_HAL_Driver/Src/subdir.mk

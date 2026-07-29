@@ -24,8 +24,15 @@
 #include <stdio.h>
 #include <string.h>
 #include"CAN_COMM.h"
-#include<SENSOR_TOF.h>
-#include "RAMP_CONTROL.h"
+#include"SENSOR_TOF.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include "timers.h"
+#include "queue.h"
+#include "semphr.h"
+#include "event_groups.h"
+#include "SEGGER_SYSVIEW.h"
+#include "freertos_tasks.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -114,14 +121,50 @@ int main(void)
   CAN_Headers();
   CAN_UART();
 
-  while (1)
+  BaseType_t status;
+
+  status = xTaskCreate(MotorTask,
+                       "Motor",
+                       256,
+                       NULL,
+                       2,
+                       NULL);
+
+  if(status != pdPASS)
   {
-
-      Ramp_Update();
-      HAL_Delay(20);
-
+      Error_Handler();
   }
-  /* USER CODE END 2 */
+
+//  status = xTaskCreate(DecisionTask,
+//                       "Decision",
+//                       256,
+//                       NULL,
+//                       3,
+//                       &DecisionTaskHandle);
+//
+//  if(status != pdPASS)
+//  {
+//      Error_Handler();
+//  }
+//
+//  status = xTaskCreate(DebugTask,
+//                       "Debug",
+//                       256,
+//                       NULL,
+//                       1,
+//                       &DebugTaskHandle);
+//
+//  if(status != pdPASS)
+//  {
+//      Error_Handler();
+//  }
+  HAL_UART_Transmit(&huart5,
+                    (uint8_t *)"Before Scheduler\r\n",
+                    18,
+                    HAL_MAX_DELAY);
+  vTaskStartScheduler();
+
+  /* USER CODE END 3 */
 }
 
 /**
@@ -385,6 +428,28 @@ static void MX_GPIO_Init(void)
 /* USER CODE BEGIN 4 */
 
 /* USER CODE END 4 */
+
+/**
+  * @brief  Period elapsed callback in non blocking mode
+  * @note   This function is called  when TIM3 interrupt took place, inside
+  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+  * a global variable "uwTick" used as application time base.
+  * @param  htim : TIM handle
+  * @retval None
+  */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  /* USER CODE BEGIN Callback 0 */
+
+  /* USER CODE END Callback 0 */
+  if (htim->Instance == TIM3)
+  {
+    HAL_IncTick();
+  }
+  /* USER CODE BEGIN Callback 1 */
+
+  /* USER CODE END Callback 1 */
+}
 
 /**
   * @brief  This function is executed in case of error occurrence.

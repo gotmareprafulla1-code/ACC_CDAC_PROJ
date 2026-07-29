@@ -44,7 +44,6 @@ void CAN_Headers(void)
 }
 
 
-
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 {
     HAL_CAN_GetRxMessage(hcan,
@@ -56,24 +55,18 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 
     uint16_t rawDistance;
 
-    /* Read raw distance from CAN */
     rawDistance = ((uint16_t)RxData[0] << 8) | RxData[1];
 
-    /* Apply EMA Filter */
     distance = Sensor_Filter(rawDistance);
 
-    /* Calculate relative speed using FILTERED distance */
     RelativeSpeed_Update(distance);
 
-    /* Decision Logic */
     Decision_Update(distance);
 
-    /* Set target PWM */
     Ramp_SetTarget(Decision_GetPWM());
 
-
     sprintf(msg,
-            "Raw=%4u  Filter=%4u  Rel=%4d  PWM=%2u  Mode=%s\r\n",
+            "Raw=%4u Filter=%4u Rel=%4d PWM=%2u Mode=%s\r\n",
             rawDistance,
             distance,
             RelativeSpeed_Get(),
@@ -85,6 +78,46 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
                       strlen(msg),
                       HAL_MAX_DELAY);
 }
+//void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
+//{
+//    HAL_CAN_GetRxMessage(hcan,
+//                         CAN_RX_FIFO0,
+//                         &RxHeader,
+//                         RxData);
+//
+//    char msg[80];
+//
+//    uint16_t rawDistance;
+//
+//    /* Read raw distance from CAN */
+//    rawDistance = ((uint16_t)RxData[0] << 8) | RxData[1];
+//
+//    /* Apply EMA Filter */
+//    distance = Sensor_Filter(rawDistance);
+//
+//    /* Calculate relative speed using FILTERED distance */
+//    RelativeSpeed_Update(distance);
+//
+//    /* Decision Logic */
+//    Decision_Update(distance);
+//
+//    /* Set target PWM */
+//    Ramp_SetTarget(Decision_GetPWM());
+//
+//
+//    sprintf(msg,
+//            "Raw=%4u  Filter=%4u  Rel=%4d  PWM=%2u  Mode=%s\r\n",
+//            rawDistance,
+//            distance,
+//            RelativeSpeed_Get(),
+//            Decision_GetPWM(),
+//            Decision_GetModeString());
+//
+//    HAL_UART_Transmit(&huart5,
+//                      (uint8_t *)msg,
+//                      strlen(msg),
+//                      HAL_MAX_DELAY);
+//}
 
 
 

@@ -1,4 +1,4 @@
 ../Core/Src/CAN_COMM.c:21:6:CAN_UART	1
 ../Core/Src/CAN_COMM.c:36:6:CAN_Headers	1
-../Core/Src/CAN_COMM.c:48:6:HAL_CAN_RxFifo0MsgPendingCallback	1
-../Core/Src/CAN_COMM.c:92:6:CAN_Init	1
+../Core/Src/CAN_COMM.c:47:6:HAL_CAN_RxFifo0MsgPendingCallback	1
+../Core/Src/CAN_COMM.c:125:6:CAN_Init	1

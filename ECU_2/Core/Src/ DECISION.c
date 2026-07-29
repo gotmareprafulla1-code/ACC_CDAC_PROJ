@@ -8,7 +8,7 @@
 
 #include "DECISION.h"
 
-#ifdef BOARD2
+
 
 static uint8_t targetPWM = 0;
 
@@ -184,4 +184,3 @@ uint8_t Decision_CalculatePWM(uint16_t distance)
     return (uint8_t)pwm;
 }
 
-#endif

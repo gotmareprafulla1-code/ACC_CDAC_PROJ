@@ -25,4 +25,11 @@ SUBDIRS := \
 Core/Src \
 Core/Startup \
 Drivers/STM32F4xx_HAL_Driver/Src \
+Middle/ThirdParty/FreeRTOS \
+Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F \
+Middle/ThirdParty/FreeRTOS/portable/MemMang \
+Middle/ThirdParty/SEGGER/Config \
+Middle/ThirdParty/SEGGER/OS \
+Middle/ThirdParty/SEGGER/SEGGER \
+Middle/ThirdParty/SEGGER/SEGGER/Syscalls \
 
