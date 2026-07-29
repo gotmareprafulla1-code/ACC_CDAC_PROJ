@@ -1,0 +1,4 @@
+../Core/Src/CAN_COMM.c:21:6:CAN_UART	8	static
+../Core/Src/CAN_COMM.c:31:6:CAN_TRANSMITT	8	static
+../Core/Src/CAN_COMM.c:59:6:CAN_Headers	4	static
+../Core/Src/CAN_COMM.c:71:6:CAN_Init	8	static

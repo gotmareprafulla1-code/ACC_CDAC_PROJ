@@ -1,0 +1,10 @@
+15:00:20 **** Incremental Build of configuration Debug for project ECU_1 ****
+make -j8 all 
+arm-none-eabi-size  ECU_1.elf 
+   text	   data	    bss	    dec	    hex	filename
+  40176	    716	   2372	  43264	   a900	ECU_1.elf
+Finished building: default.size.stdout
+ 
+
+15:00:21 Build Finished. 0 errors, 0 warnings. (took 181ms)
+

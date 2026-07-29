@@ -1,0 +1,4 @@
+../Core/Src/MOTOR_CONTROL.c:9:6:ESC_Arm	8	static
+../Core/Src/MOTOR_CONTROL.c:15:6:Motor_Init	8	static
+../Core/Src/MOTOR_CONTROL.c:21:6:Motor_Stop	4	static
+../Core/Src/MOTOR_CONTROL.c:28:6:Motor_SetThrottle	24	static
