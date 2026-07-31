@@ -161,10 +161,6 @@ uint8_t Decision_CalculatePWM(uint16_t distance)
 
     rel = RelativeSpeed_Get();
 
-    /*
-        rel < 0  -> obstacle approaching
-        rel > 0  -> obstacle moving away
-    */
 
     pwm += (rel / 4);
 
@@ -184,81 +180,5 @@ uint8_t Decision_CalculatePWM(uint16_t distance)
 
     return (uint8_t)pwm;
 }
-//uint8_t Decision_CalculatePWM(uint16_t distance)
-//{
-//    int16_t rel_speed;
-//    int16_t pwm;
-//
-//    /*-----------------------------------------
-//      Base PWM from distance
-//    ------------------------------------------*/
-//
-//    if(distance < 90)
-//       {
-//           pwm = 60;
-//       }
-//       else if(distance > 400)
-//       {
-//           pwm = 100;
-//       }
-//       else
-//       {
-//           pwm = ((distance - 90) * 100) / 310;
-//       }
-//
-//    /*-----------------------------------------
-//      Predictive Correction
-//    ------------------------------------------*/
-//
-//    rel_speed = RelativeSpeed_Get();
-//
-//    /*
-//        rel < 0  -> obstacle approaching
-//        rel > 0  -> obstacle moving away
-//    */
-//
-//    pwm += (rel_speed / 4);
-//
-//    /*-----------------------------------------
-//      Clamp PWM
-//    ------------------------------------------*/
-//
-////    if(pwm <= 0)
-////    {
-////        pwm = 0;
-////    }
-////    else if(pwm > 0 && pwm <25)
-////    {
-////    	pwm = 25;
-////    }
-////    else if(pwm > 25 && pwm < 50)
-////    {
-////    	pwm = 50;
-////    }
-////    else if(pwm >50 && pwm < 75)
-////    {
-////    	pwm = 75;
-////    }
-////
-////    else if(pwm > 75)
-////    	pwm = 100;
-//    if(pwm <= 60)
-//    {
-//        pwm = 0;
-//    }
-//    else if(pwm >60)
-//    {
-//    	pwm = 70;
-//    }
-//    else if(pwm > 70)
-//    {
-//    	pwm = 80;
-//    }
-//
-////    else if(pwm > 100)
-////    {
-////        pwm = 100;
-////    }
-//    return (uint8_t)pwm;
-//}
+
 

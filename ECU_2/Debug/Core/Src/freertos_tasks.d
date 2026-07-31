@@ -50,7 +50,8 @@ Core/Src/freertos_tasks.o: ../Core/Src/freertos_tasks.c \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
  ../Core/Inc/SENSOR_TOF.h ../Core/Inc/MOTOR_CONTROL.h \
  ../Core/Inc/RAMP_CONTROL.h ../Core/Inc/RELATIVE_SPEED.h \
- ../Core/Inc/freertos_tasks.h ../Core/Inc/RAMP_CONTROL.h
+ ../Core/Inc/freertos_tasks.h ../Core/Inc/RAMP_CONTROL.h \
+ ../Core/Inc/OLED_DISPLAY.h
 /home/desd/Desktop/Middle/ThirdParty/FreeRTOS/include/FreeRTOS.h:
 ../Core/Inc/FreeRTOSConfig.h:
 /home/desd/Desktop/Middle/ThirdParty/SEGGER/OS/SEGGER_SYSVIEW_FreeRTOS.h:
@@ -108,3 +109,4 @@ Core/Src/freertos_tasks.o: ../Core/Src/freertos_tasks.c \
 ../Core/Inc/RELATIVE_SPEED.h:
 ../Core/Inc/freertos_tasks.h:
 ../Core/Inc/RAMP_CONTROL.h:
+../Core/Inc/OLED_DISPLAY.h:

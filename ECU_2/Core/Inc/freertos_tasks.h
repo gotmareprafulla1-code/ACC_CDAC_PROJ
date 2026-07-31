@@ -20,10 +20,10 @@
 
 void MotorTask(void *pvParameters);
 void DecisionTask(void *pvParameters);
-void DebugTask(void *pvParameters);
+void OLED_Task(void *pvParameters);
 void Ramp_Task();
 extern TaskHandle_t DecisionTaskHandle;
-extern TaskHandle_t DebugTaskHandle;
+extern TaskHandle_t OLEDTaskHandle;
 extern uint16_t distance;
 extern uint8_t RxData[8];
 
