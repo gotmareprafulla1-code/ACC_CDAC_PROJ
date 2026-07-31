@@ -31,41 +31,10 @@ void Ramp_SetTarget(uint8_t pwm)
 
 }
 
-//void Ramp_Update(void)
-//{
-//    /*---------------- Acceleration ----------------*/
-//    if(currentPWM < targetPWM)
-//    {
-//        currentPWM += RAMP_UP_STEP;
-//
-//        /* Prevent overshoot */
-//        if(currentPWM > targetPWM)
-//        {
-//            currentPWM = targetPWM;
-//        }
-//    }
-//
-//    /*---------------- Braking ----------------*/
-//    else if(currentPWM > targetPWM)
-//    {
-//        if((currentPWM - targetPWM) < RAMP_DOWN_STEP)
-//        {
-//            currentPWM = targetPWM;
-//        }
-//        else
-//        {
-//            currentPWM -= RAMP_DOWN_STEP;
-//        }
-//    }
-//
-//    /* Send updated PWM to ESC */
-//    Motor_SetThrottle(currentPWM);
-//}
+
 
 void Ramp_Update()
 {
-
-
 
     if(currentPWM < targetPWM)
     {
@@ -80,18 +49,9 @@ void Ramp_Update()
     }
 
     Motor_SetThrottle(currentPWM);
-//    char msg[50];
-//
-//    sprintf(msg,
-//            "Target=%d Current=%d\r\n",
-//            targetPWM,
-//            currentPWM);
-//
-//    HAL_UART_Transmit(&huart5,
-//                      (uint8_t *)msg,
-//                      strlen(msg),
-//                      HAL_MAX_DELAY);
+
 }
+
 uint8_t Ramp_GetCurrentPWM(void)
 {
     return currentPWM;

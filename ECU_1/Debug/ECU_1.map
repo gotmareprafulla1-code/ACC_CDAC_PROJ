@@ -6875,11 +6875,11 @@ LOAD /opt/st/stm32cubeide_1.18.0/plugins/com.st.stm32cube.ide.mcu.externaltools.
                 0x08000648                __aeabi_idiv0
  *(.text*)
  .text.CAN_UART
-                0x0800064c       0x20 ./Core/Src/CAN_COMM.o
+                0x0800064c       0x64 ./Core/Src/CAN_COMM.o
                 0x0800064c                CAN_UART
  .text.CAN_TRANSMITT
-                0x0800066c       0x88 ./Core/Src/CAN_COMM.o
-                0x0800066c                CAN_TRANSMITT
+                0x080006b0       0x44 ./Core/Src/CAN_COMM.o
+                0x080006b0                CAN_TRANSMITT
  .text.CAN_Headers
                 0x080006f4       0x38 ./Core/Src/CAN_COMM.o
                 0x080006f4                CAN_Headers
@@ -8346,71 +8346,71 @@ LOAD /opt/st/stm32cubeide_1.18.0/plugins/com.st.stm32cube.ide.mcu.externaltools.
 LOAD /opt/st/stm32cubeide_1.18.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a
 LOAD /opt/st/stm32cubeide_1.18.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+fp/hard/libgcc.a
 
-.debug_info     0x00000000    0x26b6c
- .debug_info    0x00000000      0xc03 ./Core/Src/CAN_COMM.o
- .debug_info    0x00000c03      0xfd5 ./Core/Src/SENSOR_TOF.o
- .debug_info    0x00001bd8     0x1a4e ./Core/Src/main.o
- .debug_info    0x00003626     0x1715 ./Core/Src/stm32f4xx_hal_msp.o
- .debug_info    0x00004d3b      0xbee ./Core/Src/stm32f4xx_hal_timebase_tim.o
- .debug_info    0x00005929      0xaad ./Core/Src/stm32f4xx_it.o
- .debug_info    0x000063d6      0x512 ./Core/Src/system_stm32f4xx.o
- .debug_info    0x000068e8       0x30 ./Core/Startup/startup_stm32f407vgtx.o
- .debug_info    0x00006918      0x97e ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
- .debug_info    0x00007296      0xf65 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.o
- .debug_info    0x000081fb      0xdc1 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
- .debug_info    0x00008fbc      0x6dc ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
- .debug_info    0x00009698     0x2427 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
- .debug_info    0x0000babf      0x8e0 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
- .debug_info    0x0000c39f     0x2a0f ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o
- .debug_info    0x0000edae     0x153b ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o
- .debug_info    0x000102e9     0x2f64 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
- .debug_info    0x0001324d     0x354e ./Drivers/VL53L0X/core/src/vl53l0x_api.o
- .debug_info    0x0001679b     0x1d1b ./Drivers/VL53L0X/core/src/vl53l0x_api_calibration.o
- .debug_info    0x000184b6     0x21d1 ./Drivers/VL53L0X/core/src/vl53l0x_api_core.o
- .debug_info    0x0001a687     0x121c ./Drivers/VL53L0X/platform/src/vl53l0x_platform.o
- .debug_info    0x0001b8a3      0x2b6 ./Middle/ThirdParty/FreeRTOS/list.o
- .debug_info    0x0001bb59     0x187f ./Middle/ThirdParty/FreeRTOS/queue.o
- .debug_info    0x0001d3d8     0x2256 ./Middle/ThirdParty/FreeRTOS/tasks.o
- .debug_info    0x0001f62e      0xe54 ./Middle/ThirdParty/FreeRTOS/timers.o
- .debug_info    0x00020482      0x5a4 ./Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.o
- .debug_info    0x00020a26      0x4dc ./Middle/ThirdParty/FreeRTOS/portable/MemMang/heap_4.o
- .debug_info    0x00020f02      0x426 ./Middle/ThirdParty/SEGGER/OS/SEGGER_SYSVIEW_FreeRTOS.o
- .debug_info    0x00021328     0x14d5 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT.o
- .debug_info    0x000227fd       0x25 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT_ASM_ARMv7M.o
- .debug_info    0x00022822     0x434a ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_SYSVIEW.o
+.debug_info     0x00000000    0x26b68
+ .debug_info    0x00000000      0xbff ./Core/Src/CAN_COMM.o
+ .debug_info    0x00000bff      0xfd5 ./Core/Src/SENSOR_TOF.o
+ .debug_info    0x00001bd4     0x1a4e ./Core/Src/main.o
+ .debug_info    0x00003622     0x1715 ./Core/Src/stm32f4xx_hal_msp.o
+ .debug_info    0x00004d37      0xbee ./Core/Src/stm32f4xx_hal_timebase_tim.o
+ .debug_info    0x00005925      0xaad ./Core/Src/stm32f4xx_it.o
+ .debug_info    0x000063d2      0x512 ./Core/Src/system_stm32f4xx.o
+ .debug_info    0x000068e4       0x30 ./Core/Startup/startup_stm32f407vgtx.o
+ .debug_info    0x00006914      0x97e ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
+ .debug_info    0x00007292      0xf65 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.o
+ .debug_info    0x000081f7      0xdc1 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
+ .debug_info    0x00008fb8      0x6dc ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
+ .debug_info    0x00009694     0x2427 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
+ .debug_info    0x0000babb      0x8e0 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
+ .debug_info    0x0000c39b     0x2a0f ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o
+ .debug_info    0x0000edaa     0x153b ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o
+ .debug_info    0x000102e5     0x2f64 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
+ .debug_info    0x00013249     0x354e ./Drivers/VL53L0X/core/src/vl53l0x_api.o
+ .debug_info    0x00016797     0x1d1b ./Drivers/VL53L0X/core/src/vl53l0x_api_calibration.o
+ .debug_info    0x000184b2     0x21d1 ./Drivers/VL53L0X/core/src/vl53l0x_api_core.o
+ .debug_info    0x0001a683     0x121c ./Drivers/VL53L0X/platform/src/vl53l0x_platform.o
+ .debug_info    0x0001b89f      0x2b6 ./Middle/ThirdParty/FreeRTOS/list.o
+ .debug_info    0x0001bb55     0x187f ./Middle/ThirdParty/FreeRTOS/queue.o
+ .debug_info    0x0001d3d4     0x2256 ./Middle/ThirdParty/FreeRTOS/tasks.o
+ .debug_info    0x0001f62a      0xe54 ./Middle/ThirdParty/FreeRTOS/timers.o
+ .debug_info    0x0002047e      0x5a4 ./Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.o
+ .debug_info    0x00020a22      0x4dc ./Middle/ThirdParty/FreeRTOS/portable/MemMang/heap_4.o
+ .debug_info    0x00020efe      0x426 ./Middle/ThirdParty/SEGGER/OS/SEGGER_SYSVIEW_FreeRTOS.o
+ .debug_info    0x00021324     0x14d5 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT.o
+ .debug_info    0x000227f9       0x25 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT_ASM_ARMv7M.o
+ .debug_info    0x0002281e     0x434a ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_SYSVIEW.o
 
-.debug_abbrev   0x00000000     0x4746
- .debug_abbrev  0x00000000      0x226 ./Core/Src/CAN_COMM.o
- .debug_abbrev  0x00000226      0x247 ./Core/Src/SENSOR_TOF.o
- .debug_abbrev  0x0000046d      0x360 ./Core/Src/main.o
- .debug_abbrev  0x000007cd      0x287 ./Core/Src/stm32f4xx_hal_msp.o
- .debug_abbrev  0x00000a54      0x1f4 ./Core/Src/stm32f4xx_hal_timebase_tim.o
- .debug_abbrev  0x00000c48      0x1c6 ./Core/Src/stm32f4xx_it.o
- .debug_abbrev  0x00000e0e      0x11a ./Core/Src/system_stm32f4xx.o
- .debug_abbrev  0x00000f28       0x24 ./Core/Startup/startup_stm32f407vgtx.o
- .debug_abbrev  0x00000f4c      0x21b ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
- .debug_abbrev  0x00001167      0x273 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.o
- .debug_abbrev  0x000013da      0x339 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
- .debug_abbrev  0x00001713      0x1f1 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
- .debug_abbrev  0x00001904      0x2c2 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
- .debug_abbrev  0x00001bc6      0x2cc ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
- .debug_abbrev  0x00001e92      0x275 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o
- .debug_abbrev  0x00002107      0x27f ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o
- .debug_abbrev  0x00002386      0x323 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
- .debug_abbrev  0x000026a9      0x2ae ./Drivers/VL53L0X/core/src/vl53l0x_api.o
- .debug_abbrev  0x00002957      0x29f ./Drivers/VL53L0X/core/src/vl53l0x_api_calibration.o
- .debug_abbrev  0x00002bf6      0x2b7 ./Drivers/VL53L0X/core/src/vl53l0x_api_core.o
- .debug_abbrev  0x00002ead      0x239 ./Drivers/VL53L0X/platform/src/vl53l0x_platform.o
- .debug_abbrev  0x000030e6       0xf5 ./Middle/ThirdParty/FreeRTOS/list.o
- .debug_abbrev  0x000031db      0x321 ./Middle/ThirdParty/FreeRTOS/queue.o
- .debug_abbrev  0x000034fc      0x3b0 ./Middle/ThirdParty/FreeRTOS/tasks.o
- .debug_abbrev  0x000038ac      0x2de ./Middle/ThirdParty/FreeRTOS/timers.o
- .debug_abbrev  0x00003b8a      0x25a ./Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.o
- .debug_abbrev  0x00003de4      0x21e ./Middle/ThirdParty/FreeRTOS/portable/MemMang/heap_4.o
- .debug_abbrev  0x00004002      0x1c0 ./Middle/ThirdParty/SEGGER/OS/SEGGER_SYSVIEW_FreeRTOS.o
- .debug_abbrev  0x000041c2      0x230 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT.o
- .debug_abbrev  0x000043f2       0x14 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT_ASM_ARMv7M.o
- .debug_abbrev  0x00004406      0x340 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_SYSVIEW.o
+.debug_abbrev   0x00000000     0x474d
+ .debug_abbrev  0x00000000      0x22d ./Core/Src/CAN_COMM.o
+ .debug_abbrev  0x0000022d      0x247 ./Core/Src/SENSOR_TOF.o
+ .debug_abbrev  0x00000474      0x360 ./Core/Src/main.o
+ .debug_abbrev  0x000007d4      0x287 ./Core/Src/stm32f4xx_hal_msp.o
+ .debug_abbrev  0x00000a5b      0x1f4 ./Core/Src/stm32f4xx_hal_timebase_tim.o
+ .debug_abbrev  0x00000c4f      0x1c6 ./Core/Src/stm32f4xx_it.o
+ .debug_abbrev  0x00000e15      0x11a ./Core/Src/system_stm32f4xx.o
+ .debug_abbrev  0x00000f2f       0x24 ./Core/Startup/startup_stm32f407vgtx.o
+ .debug_abbrev  0x00000f53      0x21b ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
+ .debug_abbrev  0x0000116e      0x273 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.o
+ .debug_abbrev  0x000013e1      0x339 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
+ .debug_abbrev  0x0000171a      0x1f1 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
+ .debug_abbrev  0x0000190b      0x2c2 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
+ .debug_abbrev  0x00001bcd      0x2cc ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
+ .debug_abbrev  0x00001e99      0x275 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o
+ .debug_abbrev  0x0000210e      0x27f ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o
+ .debug_abbrev  0x0000238d      0x323 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
+ .debug_abbrev  0x000026b0      0x2ae ./Drivers/VL53L0X/core/src/vl53l0x_api.o
+ .debug_abbrev  0x0000295e      0x29f ./Drivers/VL53L0X/core/src/vl53l0x_api_calibration.o
+ .debug_abbrev  0x00002bfd      0x2b7 ./Drivers/VL53L0X/core/src/vl53l0x_api_core.o
+ .debug_abbrev  0x00002eb4      0x239 ./Drivers/VL53L0X/platform/src/vl53l0x_platform.o
+ .debug_abbrev  0x000030ed       0xf5 ./Middle/ThirdParty/FreeRTOS/list.o
+ .debug_abbrev  0x000031e2      0x321 ./Middle/ThirdParty/FreeRTOS/queue.o
+ .debug_abbrev  0x00003503      0x3b0 ./Middle/ThirdParty/FreeRTOS/tasks.o
+ .debug_abbrev  0x000038b3      0x2de ./Middle/ThirdParty/FreeRTOS/timers.o
+ .debug_abbrev  0x00003b91      0x25a ./Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.o
+ .debug_abbrev  0x00003deb      0x21e ./Middle/ThirdParty/FreeRTOS/portable/MemMang/heap_4.o
+ .debug_abbrev  0x00004009      0x1c0 ./Middle/ThirdParty/SEGGER/OS/SEGGER_SYSVIEW_FreeRTOS.o
+ .debug_abbrev  0x000041c9      0x230 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT.o
+ .debug_abbrev  0x000043f9       0x14 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT_ASM_ARMv7M.o
+ .debug_abbrev  0x0000440d      0x340 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_SYSVIEW.o
 
 .debug_aranges  0x00000000     0x1f70
  .debug_aranges
@@ -8477,67 +8477,67 @@ LOAD /opt/st/stm32cubeide_1.18.0/plugins/com.st.stm32cube.ide.mcu.externaltools.
                 0x00001c70      0x300 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_SYSVIEW.o
 
 .debug_rnglists
-                0x00000000     0x1899
+                0x00000000     0x1898
  .debug_rnglists
-                0x00000000       0x26 ./Core/Src/CAN_COMM.o
+                0x00000000       0x25 ./Core/Src/CAN_COMM.o
  .debug_rnglists
-                0x00000026       0x21 ./Core/Src/SENSOR_TOF.o
+                0x00000025       0x21 ./Core/Src/SENSOR_TOF.o
  .debug_rnglists
-                0x00000047       0x52 ./Core/Src/main.o
+                0x00000046       0x52 ./Core/Src/main.o
  .debug_rnglists
-                0x00000099       0x4c ./Core/Src/stm32f4xx_hal_msp.o
+                0x00000098       0x4c ./Core/Src/stm32f4xx_hal_msp.o
  .debug_rnglists
-                0x000000e5       0x20 ./Core/Src/stm32f4xx_hal_timebase_tim.o
+                0x000000e4       0x20 ./Core/Src/stm32f4xx_hal_timebase_tim.o
  .debug_rnglists
-                0x00000105       0x49 ./Core/Src/stm32f4xx_it.o
+                0x00000104       0x49 ./Core/Src/stm32f4xx_it.o
  .debug_rnglists
-                0x0000014e       0x1a ./Core/Src/system_stm32f4xx.o
+                0x0000014d       0x1a ./Core/Src/system_stm32f4xx.o
  .debug_rnglists
-                0x00000168       0x19 ./Core/Startup/startup_stm32f407vgtx.o
+                0x00000167       0x19 ./Core/Startup/startup_stm32f407vgtx.o
  .debug_rnglists
-                0x00000181       0xaf ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
+                0x00000180       0xaf ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
  .debug_rnglists
-                0x00000230       0xef ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.o
+                0x0000022f       0xef ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.o
  .debug_rnglists
-                0x0000031f       0xe0 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
+                0x0000031e       0xe0 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
  .debug_rnglists
-                0x000003ff       0x3f ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
+                0x000003fe       0x3f ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
  .debug_rnglists
-                0x0000043e      0x23d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
+                0x0000043d      0x23d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
  .debug_rnglists
-                0x0000067b       0x66 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
+                0x0000067a       0x66 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
  .debug_rnglists
-                0x000006e1      0x321 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o
+                0x000006e0      0x321 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o
  .debug_rnglists
-                0x00000a02      0x129 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o
+                0x00000a01      0x129 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o
  .debug_rnglists
-                0x00000b2b      0x1c0 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
+                0x00000b2a      0x1c0 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
  .debug_rnglists
-                0x00000ceb      0x276 ./Drivers/VL53L0X/core/src/vl53l0x_api.o
+                0x00000cea      0x276 ./Drivers/VL53L0X/core/src/vl53l0x_api.o
  .debug_rnglists
-                0x00000f61       0xa4 ./Drivers/VL53L0X/core/src/vl53l0x_api_calibration.o
+                0x00000f60       0xa4 ./Drivers/VL53L0X/core/src/vl53l0x_api_calibration.o
  .debug_rnglists
-                0x00001005       0xae ./Drivers/VL53L0X/core/src/vl53l0x_api_core.o
+                0x00001004       0xae ./Drivers/VL53L0X/core/src/vl53l0x_api_core.o
  .debug_rnglists
-                0x000010b3       0x55 ./Drivers/VL53L0X/platform/src/vl53l0x_platform.o
+                0x000010b2       0x55 ./Drivers/VL53L0X/platform/src/vl53l0x_platform.o
  .debug_rnglists
-                0x00001108       0x2b ./Middle/ThirdParty/FreeRTOS/list.o
+                0x00001107       0x2b ./Middle/ThirdParty/FreeRTOS/list.o
  .debug_rnglists
-                0x00001133       0xeb ./Middle/ThirdParty/FreeRTOS/queue.o
+                0x00001132       0xeb ./Middle/ThirdParty/FreeRTOS/queue.o
  .debug_rnglists
-                0x0000121e      0x19f ./Middle/ThirdParty/FreeRTOS/tasks.o
+                0x0000121d      0x19f ./Middle/ThirdParty/FreeRTOS/tasks.o
  .debug_rnglists
-                0x000013bd       0xa3 ./Middle/ThirdParty/FreeRTOS/timers.o
+                0x000013bc       0xa3 ./Middle/ThirdParty/FreeRTOS/timers.o
  .debug_rnglists
-                0x00001460       0x64 ./Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.o
+                0x0000145f       0x64 ./Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.o
  .debug_rnglists
-                0x000014c4       0x42 ./Middle/ThirdParty/FreeRTOS/portable/MemMang/heap_4.o
+                0x000014c3       0x42 ./Middle/ThirdParty/FreeRTOS/portable/MemMang/heap_4.o
  .debug_rnglists
-                0x00001506       0x36 ./Middle/ThirdParty/SEGGER/OS/SEGGER_SYSVIEW_FreeRTOS.o
+                0x00001505       0x36 ./Middle/ThirdParty/SEGGER/OS/SEGGER_SYSVIEW_FreeRTOS.o
  .debug_rnglists
-                0x0000153c       0xf5 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT.o
+                0x0000153b       0xf5 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT.o
  .debug_rnglists
-                0x00001631      0x268 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_SYSVIEW.o
+                0x00001630      0x268 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_SYSVIEW.o
 
 .debug_macro    0x00000000    0x26525
  .debug_macro   0x00000000      0x395 ./Core/Src/CAN_COMM.o
@@ -8667,38 +8667,38 @@ LOAD /opt/st/stm32cubeide_1.18.0/plugins/com.st.stm32cube.ide.mcu.externaltools.
  .debug_macro   0x000262b6      0x234 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_SYSVIEW.o
  .debug_macro   0x000264ea       0x3b ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_SYSVIEW.o
 
-.debug_line     0x00000000    0x25a56
- .debug_line    0x00000000      0x995 ./Core/Src/CAN_COMM.o
- .debug_line    0x00000995      0x98d ./Core/Src/SENSOR_TOF.o
- .debug_line    0x00001322      0xe0d ./Core/Src/main.o
- .debug_line    0x0000212f      0x83e ./Core/Src/stm32f4xx_hal_msp.o
- .debug_line    0x0000296d      0x751 ./Core/Src/stm32f4xx_hal_timebase_tim.o
- .debug_line    0x000030be      0x7a4 ./Core/Src/stm32f4xx_it.o
- .debug_line    0x00003862      0x749 ./Core/Src/system_stm32f4xx.o
- .debug_line    0x00003fab       0x7a ./Core/Startup/startup_stm32f407vgtx.o
- .debug_line    0x00004025      0x9d9 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
- .debug_line    0x000049fe     0x13b2 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.o
- .debug_line    0x00005db0      0xeb2 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
- .debug_line    0x00006c62      0xce5 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
- .debug_line    0x00007947     0x3cb9 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
- .debug_line    0x0000b600      0xf9b ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
- .debug_line    0x0000c59b     0x5e4b ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o
- .debug_line    0x000123e6     0x1f70 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o
- .debug_line    0x00014356     0x2709 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
- .debug_line    0x00016a5f     0x1f70 ./Drivers/VL53L0X/core/src/vl53l0x_api.o
- .debug_line    0x000189cf     0x12dd ./Drivers/VL53L0X/core/src/vl53l0x_api_calibration.o
- .debug_line    0x00019cac     0x1aa4 ./Drivers/VL53L0X/core/src/vl53l0x_api_core.o
- .debug_line    0x0001b750      0xb54 ./Drivers/VL53L0X/platform/src/vl53l0x_platform.o
- .debug_line    0x0001c2a4      0x807 ./Middle/ThirdParty/FreeRTOS/list.o
- .debug_line    0x0001caab     0x1752 ./Middle/ThirdParty/FreeRTOS/queue.o
- .debug_line    0x0001e1fd     0x1d99 ./Middle/ThirdParty/FreeRTOS/tasks.o
- .debug_line    0x0001ff96      0xd4c ./Middle/ThirdParty/FreeRTOS/timers.o
- .debug_line    0x00020ce2      0x926 ./Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.o
- .debug_line    0x00021608      0xa3b ./Middle/ThirdParty/FreeRTOS/portable/MemMang/heap_4.o
- .debug_line    0x00022043      0x898 ./Middle/ThirdParty/SEGGER/OS/SEGGER_SYSVIEW_FreeRTOS.o
- .debug_line    0x000228db      0xe9d ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT.o
- .debug_line    0x00023778       0x86 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT_ASM_ARMv7M.o
- .debug_line    0x000237fe     0x2258 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_SYSVIEW.o
+.debug_line     0x00000000    0x25a57
+ .debug_line    0x00000000      0x996 ./Core/Src/CAN_COMM.o
+ .debug_line    0x00000996      0x98d ./Core/Src/SENSOR_TOF.o
+ .debug_line    0x00001323      0xe0d ./Core/Src/main.o
+ .debug_line    0x00002130      0x83e ./Core/Src/stm32f4xx_hal_msp.o
+ .debug_line    0x0000296e      0x751 ./Core/Src/stm32f4xx_hal_timebase_tim.o
+ .debug_line    0x000030bf      0x7a4 ./Core/Src/stm32f4xx_it.o
+ .debug_line    0x00003863      0x749 ./Core/Src/system_stm32f4xx.o
+ .debug_line    0x00003fac       0x7a ./Core/Startup/startup_stm32f407vgtx.o
+ .debug_line    0x00004026      0x9d9 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
+ .debug_line    0x000049ff     0x13b2 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.o
+ .debug_line    0x00005db1      0xeb2 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
+ .debug_line    0x00006c63      0xce5 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
+ .debug_line    0x00007948     0x3cb9 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
+ .debug_line    0x0000b601      0xf9b ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
+ .debug_line    0x0000c59c     0x5e4b ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o
+ .debug_line    0x000123e7     0x1f70 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o
+ .debug_line    0x00014357     0x2709 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
+ .debug_line    0x00016a60     0x1f70 ./Drivers/VL53L0X/core/src/vl53l0x_api.o
+ .debug_line    0x000189d0     0x12dd ./Drivers/VL53L0X/core/src/vl53l0x_api_calibration.o
+ .debug_line    0x00019cad     0x1aa4 ./Drivers/VL53L0X/core/src/vl53l0x_api_core.o
+ .debug_line    0x0001b751      0xb54 ./Drivers/VL53L0X/platform/src/vl53l0x_platform.o
+ .debug_line    0x0001c2a5      0x807 ./Middle/ThirdParty/FreeRTOS/list.o
+ .debug_line    0x0001caac     0x1752 ./Middle/ThirdParty/FreeRTOS/queue.o
+ .debug_line    0x0001e1fe     0x1d99 ./Middle/ThirdParty/FreeRTOS/tasks.o
+ .debug_line    0x0001ff97      0xd4c ./Middle/ThirdParty/FreeRTOS/timers.o
+ .debug_line    0x00020ce3      0x926 ./Middle/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.o
+ .debug_line    0x00021609      0xa3b ./Middle/ThirdParty/FreeRTOS/portable/MemMang/heap_4.o
+ .debug_line    0x00022044      0x898 ./Middle/ThirdParty/SEGGER/OS/SEGGER_SYSVIEW_FreeRTOS.o
+ .debug_line    0x000228dc      0xe9d ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT.o
+ .debug_line    0x00023779       0x86 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_RTT_ASM_ARMv7M.o
+ .debug_line    0x000237ff     0x2258 ./Middle/ThirdParty/SEGGER/SEGGER/SEGGER_SYSVIEW.o
 
 .debug_str      0x00000000    0xe6209
  .debug_str     0x00000000    0xe6209 ./Core/Src/CAN_COMM.o

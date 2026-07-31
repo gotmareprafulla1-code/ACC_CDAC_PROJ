@@ -12,17 +12,21 @@
 #include"CAN_COMM.h"
 #include "RELATIVE_SPEED.h"
 
-#define CRUISE_ENTER      1600
-#define CRUISE_EXIT       1400
+/* -------- Cruise -------- */
+#define CRUISE_ENTER      500
+#define CRUISE_EXIT       401
 
-#define FOLLOW_ENTER      1100
-#define FOLLOW_EXIT        900
+/* -------- Follow -------- */
+#define FOLLOW_ENTER      400
+#define FOLLOW_EXIT       201
 
-#define SLOW_ENTER         700
-#define SLOW_EXIT          500
+/* -------- Slow -------- */
+#define SLOW_ENTER        200
+#define SLOW_EXIT         101
 
-#define CRAWL_ENTER        400
-#define CRAWL_EXIT         250
+/* -------- Crawl -------- */
+#define CRAWL_ENTER       90
+#define CRAWL_EXIT        100
 
 
 typedef enum

@@ -1,3 +1,3 @@
 ../Core/Src/freertos_tasks.c:18:6:MotorTask	1
 ../Core/Src/freertos_tasks.c:29:6:DecisionTask	1
-../Core/Src/freertos_tasks.c:52:6:DebugTask	1
+../Core/Src/freertos_tasks.c:64:6:Ramp_Task	1

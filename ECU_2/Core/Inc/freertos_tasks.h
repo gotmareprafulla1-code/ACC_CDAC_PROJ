@@ -21,7 +21,7 @@
 void MotorTask(void *pvParameters);
 void DecisionTask(void *pvParameters);
 void DebugTask(void *pvParameters);
-
+void Ramp_Task();
 extern TaskHandle_t DecisionTaskHandle;
 extern TaskHandle_t DebugTaskHandle;
 extern uint16_t distance;

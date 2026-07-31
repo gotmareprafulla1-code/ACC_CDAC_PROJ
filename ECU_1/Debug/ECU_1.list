@@ -29,17 +29,17 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   ALLOC
  12 .ARM.attributes 00000030  00000000  00000000  00012320  2**0
                   CONTENTS, READONLY
- 13 .debug_info   00026b6c  00000000  00000000  00012350  2**0
+ 13 .debug_info   00026b68  00000000  00000000  00012350  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_abbrev 00004746  00000000  00000000  00038ebc  2**0
+ 14 .debug_abbrev 0000474d  00000000  00000000  00038eb8  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  15 .debug_aranges 00001f70  00000000  00000000  0003d608  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_rnglists 00001899  00000000  00000000  0003f578  2**0
+ 16 .debug_rnglists 00001898  00000000  00000000  0003f578  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_macro  00026525  00000000  00000000  00040e11  2**0
+ 17 .debug_macro  00026525  00000000  00000000  00040e10  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_line   00025a56  00000000  00000000  00067336  2**0
+ 18 .debug_line   00025a57  00000000  00000000  00067335  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  19 .debug_str    000e6209  00000000  00000000  0008cd8c  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
@@ -619,109 +619,105 @@ uint16_t distance;
 void CAN_UART(void)
 {
  800064c:	b580      	push	{r7, lr}
- 800064e:	af00      	add	r7, sp, #0
+ 800064e:	b092      	sub	sp, #72	@ 0x48
+ 8000650:	af02      	add	r7, sp, #8
 
-HAL_UART_Transmit(&huart5,
- 8000650:	f04f 33ff 	mov.w	r3, #4294967295	@ 0xffffffff
- 8000654:	220e      	movs	r2, #14
- 8000656:	4903      	ldr	r1, [pc, #12]	@ (8000664 <CAN_UART+0x18>)
- 8000658:	4803      	ldr	r0, [pc, #12]	@ (8000668 <CAN_UART+0x1c>)
- 800065a:	f005 fe67 	bl	800632c <HAL_UART_Transmit>
+	char msg[60];
+	HAL_UART_Transmit(&huart5,
+ 8000652:	f04f 33ff 	mov.w	r3, #4294967295	@ 0xffffffff
+ 8000656:	220e      	movs	r2, #14
+ 8000658:	4910      	ldr	r1, [pc, #64]	@ (800069c <CAN_UART+0x50>)
+ 800065a:	4811      	ldr	r0, [pc, #68]	@ (80006a0 <CAN_UART+0x54>)
+ 800065c:	f005 fe66 	bl	800632c <HAL_UART_Transmit>
                   (uint8_t *)"BOARD1 Ready\r\n",
                   14,
                   HAL_MAX_DELAY);
-
-}
- 800065e:	bf00      	nop
- 8000660:	bd80      	pop	{r7, pc}
- 8000662:	bf00      	nop
- 8000664:	080104e4 	.word	0x080104e4
- 8000668:	200005d4 	.word	0x200005d4
-
-0800066c <CAN_TRANSMITT>:
-
-void CAN_TRANSMITT(void)
-{
- 800066c:	b580      	push	{r7, lr}
- 800066e:	b092      	sub	sp, #72	@ 0x48
- 8000670:	af02      	add	r7, sp, #8
-	lidarRead();
- 8000672:	f000 f8f3 	bl	800085c <lidarRead>
-
-	TxData[0] = (uint8_t)(sensor_data >> 8);
- 8000676:	4b18      	ldr	r3, [pc, #96]	@ (80006d8 <CAN_TRANSMITT+0x6c>)
- 8000678:	881b      	ldrh	r3, [r3, #0]
- 800067a:	0a1b      	lsrs	r3, r3, #8
- 800067c:	b29b      	uxth	r3, r3
- 800067e:	b2da      	uxtb	r2, r3
- 8000680:	4b16      	ldr	r3, [pc, #88]	@ (80006dc <CAN_TRANSMITT+0x70>)
- 8000682:	701a      	strb	r2, [r3, #0]
-	TxData[1] = (uint8_t)(sensor_data);
- 8000684:	4b14      	ldr	r3, [pc, #80]	@ (80006d8 <CAN_TRANSMITT+0x6c>)
- 8000686:	881b      	ldrh	r3, [r3, #0]
- 8000688:	b2da      	uxtb	r2, r3
- 800068a:	4b14      	ldr	r3, [pc, #80]	@ (80006dc <CAN_TRANSMITT+0x70>)
- 800068c:	705a      	strb	r2, [r3, #1]
-
-	char msg[60];
-
 	sprintf(msg,
- 800068e:	4b12      	ldr	r3, [pc, #72]	@ (80006d8 <CAN_TRANSMITT+0x6c>)
- 8000690:	881b      	ldrh	r3, [r3, #0]
- 8000692:	461a      	mov	r2, r3
+ 8000660:	4b10      	ldr	r3, [pc, #64]	@ (80006a4 <CAN_UART+0x58>)
+ 8000662:	881b      	ldrh	r3, [r3, #0]
+ 8000664:	461a      	mov	r2, r3
 	        "TX=%u (%02X %02X)\r\n",
 	        sensor_data,
 	        TxData[0],
- 8000694:	4b11      	ldr	r3, [pc, #68]	@ (80006dc <CAN_TRANSMITT+0x70>)
- 8000696:	781b      	ldrb	r3, [r3, #0]
+ 8000666:	4b10      	ldr	r3, [pc, #64]	@ (80006a8 <CAN_UART+0x5c>)
+ 8000668:	781b      	ldrb	r3, [r3, #0]
 	sprintf(msg,
- 8000698:	4619      	mov	r1, r3
+ 800066a:	4619      	mov	r1, r3
 	        TxData[1]);
- 800069a:	4b10      	ldr	r3, [pc, #64]	@ (80006dc <CAN_TRANSMITT+0x70>)
- 800069c:	785b      	ldrb	r3, [r3, #1]
+ 800066c:	4b0e      	ldr	r3, [pc, #56]	@ (80006a8 <CAN_UART+0x5c>)
+ 800066e:	785b      	ldrb	r3, [r3, #1]
 	sprintf(msg,
- 800069e:	1d38      	adds	r0, r7, #4
- 80006a0:	9300      	str	r3, [sp, #0]
- 80006a2:	460b      	mov	r3, r1
- 80006a4:	490e      	ldr	r1, [pc, #56]	@ (80006e0 <CAN_TRANSMITT+0x74>)
- 80006a6:	f00f fa51 	bl	800fb4c <siprintf>
+ 8000670:	1d38      	adds	r0, r7, #4
+ 8000672:	9300      	str	r3, [sp, #0]
+ 8000674:	460b      	mov	r3, r1
+ 8000676:	490d      	ldr	r1, [pc, #52]	@ (80006ac <CAN_UART+0x60>)
+ 8000678:	f00f fa68 	bl	800fb4c <siprintf>
 
 	HAL_UART_Transmit(&huart5,
 	                  (uint8_t *)msg,
 	                  strlen(msg),
- 80006aa:	1d3b      	adds	r3, r7, #4
- 80006ac:	4618      	mov	r0, r3
- 80006ae:	f7ff fdd9 	bl	8000264 <strlen>
- 80006b2:	4603      	mov	r3, r0
+ 800067c:	1d3b      	adds	r3, r7, #4
+ 800067e:	4618      	mov	r0, r3
+ 8000680:	f7ff fdf0 	bl	8000264 <strlen>
+ 8000684:	4603      	mov	r3, r0
 	HAL_UART_Transmit(&huart5,
- 80006b4:	b29a      	uxth	r2, r3
- 80006b6:	1d39      	adds	r1, r7, #4
- 80006b8:	f04f 33ff 	mov.w	r3, #4294967295	@ 0xffffffff
- 80006bc:	4809      	ldr	r0, [pc, #36]	@ (80006e4 <CAN_TRANSMITT+0x78>)
- 80006be:	f005 fe35 	bl	800632c <HAL_UART_Transmit>
+ 8000686:	b29a      	uxth	r2, r3
+ 8000688:	1d39      	adds	r1, r7, #4
+ 800068a:	f04f 33ff 	mov.w	r3, #4294967295	@ 0xffffffff
+ 800068e:	4804      	ldr	r0, [pc, #16]	@ (80006a0 <CAN_UART+0x54>)
+ 8000690:	f005 fe4c 	bl	800632c <HAL_UART_Transmit>
 	                  HAL_MAX_DELAY);
 
+}
+ 8000694:	bf00      	nop
+ 8000696:	3740      	adds	r7, #64	@ 0x40
+ 8000698:	46bd      	mov	sp, r7
+ 800069a:	bd80      	pop	{r7, pc}
+ 800069c:	080104e4 	.word	0x080104e4
+ 80006a0:	200005d4 	.word	0x200005d4
+ 80006a4:	2000050c 	.word	0x2000050c
+ 80006a8:	20000354 	.word	0x20000354
+ 80006ac:	080104f4 	.word	0x080104f4
+
+080006b0 <CAN_TRANSMITT>:
+
+void CAN_TRANSMITT(void)
+{
+ 80006b0:	b580      	push	{r7, lr}
+ 80006b2:	af00      	add	r7, sp, #0
+	lidarRead();
+ 80006b4:	f000 f8d2 	bl	800085c <lidarRead>
+
+	TxData[0] = (uint8_t)(sensor_data >> 8);
+ 80006b8:	4b09      	ldr	r3, [pc, #36]	@ (80006e0 <CAN_TRANSMITT+0x30>)
+ 80006ba:	881b      	ldrh	r3, [r3, #0]
+ 80006bc:	0a1b      	lsrs	r3, r3, #8
+ 80006be:	b29b      	uxth	r3, r3
+ 80006c0:	b2da      	uxtb	r2, r3
+ 80006c2:	4b08      	ldr	r3, [pc, #32]	@ (80006e4 <CAN_TRANSMITT+0x34>)
+ 80006c4:	701a      	strb	r2, [r3, #0]
+	TxData[1] = (uint8_t)(sensor_data);
+ 80006c6:	4b06      	ldr	r3, [pc, #24]	@ (80006e0 <CAN_TRANSMITT+0x30>)
+ 80006c8:	881b      	ldrh	r3, [r3, #0]
+ 80006ca:	b2da      	uxtb	r2, r3
+ 80006cc:	4b05      	ldr	r3, [pc, #20]	@ (80006e4 <CAN_TRANSMITT+0x34>)
+ 80006ce:	705a      	strb	r2, [r3, #1]
 	HAL_CAN_AddTxMessage(&hcan1,
- 80006c2:	4b09      	ldr	r3, [pc, #36]	@ (80006e8 <CAN_TRANSMITT+0x7c>)
- 80006c4:	4a05      	ldr	r2, [pc, #20]	@ (80006dc <CAN_TRANSMITT+0x70>)
- 80006c6:	4909      	ldr	r1, [pc, #36]	@ (80006ec <CAN_TRANSMITT+0x80>)
- 80006c8:	4809      	ldr	r0, [pc, #36]	@ (80006f0 <CAN_TRANSMITT+0x84>)
- 80006ca:	f001 f89d 	bl	8001808 <HAL_CAN_AddTxMessage>
-
-
-
+ 80006d0:	4b05      	ldr	r3, [pc, #20]	@ (80006e8 <CAN_TRANSMITT+0x38>)
+ 80006d2:	4a04      	ldr	r2, [pc, #16]	@ (80006e4 <CAN_TRANSMITT+0x34>)
+ 80006d4:	4905      	ldr	r1, [pc, #20]	@ (80006ec <CAN_TRANSMITT+0x3c>)
+ 80006d6:	4806      	ldr	r0, [pc, #24]	@ (80006f0 <CAN_TRANSMITT+0x40>)
+ 80006d8:	f001 f896 	bl	8001808 <HAL_CAN_AddTxMessage>
+	                     &TxHeader,
+	                     TxData,
+	                     &TxMailbox);
 
 
 }
- 80006ce:	bf00      	nop
- 80006d0:	3740      	adds	r7, #64	@ 0x40
- 80006d2:	46bd      	mov	sp, r7
- 80006d4:	bd80      	pop	{r7, pc}
- 80006d6:	bf00      	nop
- 80006d8:	2000050c 	.word	0x2000050c
- 80006dc:	20000354 	.word	0x20000354
- 80006e0:	080104f4 	.word	0x080104f4
- 80006e4:	200005d4 	.word	0x200005d4
+ 80006dc:	bf00      	nop
+ 80006de:	bd80      	pop	{r7, pc}
+ 80006e0:	2000050c 	.word	0x2000050c
+ 80006e4:	20000354 	.word	0x20000354
  80006e8:	2000035c 	.word	0x2000035c
  80006ec:	2000033c 	.word	0x2000033c
  80006f0:	20000510 	.word	0x20000510
@@ -749,9 +745,9 @@ void CAN_Headers(void)
  800070c:	4b06      	ldr	r3, [pc, #24]	@ (8000728 <CAN_Headers+0x34>)
  800070e:	2200      	movs	r2, #0
  8000710:	60da      	str	r2, [r3, #12]
-	  TxHeader.DLC = 5;
+	  TxHeader.DLC = 2;
  8000712:	4b05      	ldr	r3, [pc, #20]	@ (8000728 <CAN_Headers+0x34>)
- 8000714:	2205      	movs	r2, #5
+ 8000714:	2202      	movs	r2, #2
  8000716:	611a      	str	r2, [r3, #16]
 	  TxHeader.TransmitGlobalTime = DISABLE;
  8000718:	4b03      	ldr	r3, [pc, #12]	@ (8000728 <CAN_Headers+0x34>)
@@ -1055,7 +1051,7 @@ void SensorTask(void *pvParameters)
     while(1)
     {
         CAN_TRANSMITT();
- 80008f4:	f7ff feba 	bl	800066c <CAN_TRANSMITT>
+ 80008f4:	f7ff fedc 	bl	80006b0 <CAN_TRANSMITT>
 
         vTaskDelay(pdMS_TO_TICKS(500));
  80008f8:	f44f 70fa 	mov.w	r0, #500	@ 0x1f4

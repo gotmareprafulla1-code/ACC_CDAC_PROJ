@@ -21,22 +21,11 @@ uint16_t distance;
 void CAN_UART(void)
 {
 
-HAL_UART_Transmit(&huart5,
+	char msg[60];
+	HAL_UART_Transmit(&huart5,
                   (uint8_t *)"BOARD1 Ready\r\n",
                   14,
                   HAL_MAX_DELAY);
-
-}
-
-void CAN_TRANSMITT(void)
-{
-	lidarRead();
-
-	TxData[0] = (uint8_t)(sensor_data >> 8);
-	TxData[1] = (uint8_t)(sensor_data);
-
-	char msg[60];
-
 	sprintf(msg,
 	        "TX=%u (%02X %02X)\r\n",
 	        sensor_data,
@@ -48,30 +37,18 @@ void CAN_TRANSMITT(void)
 	                  strlen(msg),
 	                  HAL_MAX_DELAY);
 
+}
+
+void CAN_TRANSMITT(void)
+{
+	lidarRead();
+
+	TxData[0] = (uint8_t)(sensor_data >> 8);
+	TxData[1] = (uint8_t)(sensor_data);
 	HAL_CAN_AddTxMessage(&hcan1,
 	                     &TxHeader,
 	                     TxData,
 	                     &TxMailbox);
-//  lidarRead();
-//  TxData[0] = (uint8_t)(sensor_data >> 8);   // High byte
-//  TxData[1] = (uint8_t)(sensor_data & 0xFF); // Low byte
-//
-//
-//
-//  HAL_CAN_AddTxMessage(&hcan1,
-//                       &TxHeader,
-//                       TxData,
-//                       &TxMailbox);
-//
-//  HAL_UART_Transmit(&huart5,
-//                    (uint8_t *)"CAN Message Sent\r\n",
-//                    18,
-//                    HAL_MAX_DELAY);
-
-
-
-
-
 
 
 }
@@ -83,7 +60,7 @@ void CAN_Headers(void)
 	  TxHeader.ExtId = 0x00;
 	  TxHeader.IDE = CAN_ID_STD;
 	  TxHeader.RTR = CAN_RTR_DATA;
-	  TxHeader.DLC = 5;
+	  TxHeader.DLC = 2;
 	  TxHeader.TransmitGlobalTime = DISABLE;
 }
 
